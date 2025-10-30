@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H1B Visa Status Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #151515;
+        }
+
+        h2 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        form {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #49243E;
+            border: 1px solid #ddd;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        input[type="text"] {
+            width: 90%;
+            height: 40px;
+            margin-bottom: 20px;
+            margin-right: 5%;
+            margin-left: 2%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #3e8e41;
+        }
+
+        input[type="text"]:focus {
+            border-color: #aaa;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        label::after {
+            content: "*";
+            color: red;
+            margin-left: 5px;
+        }
+
+        /* Add some animation to the form */
+        form {
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Add hover effects to the labels */
+        label:hover {
+            color: #333;
+            text-decoration: underline;
+        }
+
+        /* Add styles to the input fields on hover */
+        input[type="text"]:hover {
+            border-color: #aaa;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Add styles to the submit button on hover */
+        input[type="submit"]:hover {
+            background-color: #3e8e41;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <h2>H1B Visa Status Prediction</h2>
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="continent">Continent:</label>
+        <input type="text" id="continent" name="continent"><br><br>
+
+        <label for="education_of_employee">Education of Employee:</label>
+        <input type="text" id="education_of_employee" name="education_of_employee"><br><br>
+
+        <label for="has_job_experience">Has Job Experience:</label>
+        <input type="text" id="has_job_experience" name="has_job_experience"><br><br>
+
+        <label for="requires_job_training">Requires Job Training:</label>
+        <input type="text" id="requires_job_training" name="requires_job_training"><br><br>
+
+        <label for="no_of_employees">Number of Employees:</label>
+        <input type="text" id="no_of_employees" name="no_of_employees"><br><br>
+
+        <label for="yr_of_estab">Year of Establishment:</label>
+        <input type="text" id="yr_of_estab" name="yr_of_estab"><br><br>
+
+        <label for="region_of_employment">Region of Employment:</label>
+        <input type="text" id="region_of_employment" name="region_of_employment"><br><br>
+
+        <label for="prevailing_wage">Prevailing Wage:</label>
+        <input type="text" id="prevailing_wage" name="prevailing_wage"><br><br>
+
+        <label for="unit_of_wage">Unit of Wage:</label>
+        <input type="text" id="unit_of_wage" name="unit_of_wage"><br><br>
+
+        <label for="full_time_position">Full Time Position:</label>
+        <input type="text" id="full_time_position" name="full_time_position"><br><br>
+
+        <input type="submit" value="Predict">
+    </form>
+</body>
+</html>

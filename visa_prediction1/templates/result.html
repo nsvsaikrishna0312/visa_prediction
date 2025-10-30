@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        p {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 40px;
+        }
+
+        strong {
+            font-size: 36px;
+            font-weight: bold;
+            color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #337ab7;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: #23527c;
+        }
+
+        /* Result styles based on visa status */
+        .result.acceptable {
+            background-color: #2ecc71;
+        }
+
+        .result.not-acceptable {
+            background-color: #e74c3c;
+        }
+
+        .result {
+            animation: blast 0.5s ease;
+        }
+
+        @keyframes blast {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Prediction Result</h2>
+    <p>The H1B visa status is: <strong class="result {{ result|lower}}">{{ result }}</strong></p>
+    <a href="{% url 'index' %}">Go back</a>
+</body>
+</html>
